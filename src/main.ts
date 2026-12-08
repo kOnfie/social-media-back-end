@@ -2,13 +2,17 @@ import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { ConfigService } from '@nestjs/config';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
-import { ValidationPipe } from '@nestjs/common';
+import { ConsoleLogger, ValidationPipe } from '@nestjs/common';
 
 import cookieParser from 'cookie-parser';
 import { InternalServerErrorResponseDto } from './modules/auth/dto/internal-server-error-response.dto';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  const isProd = process.env.NODE_ENV === 'production';
+  const app = await NestFactory.create(AppModule, {
+    logger: new ConsoleLogger({ json: isProd, colors: !isProd }),
+  });
+
   const configService = app.get(ConfigService);
 
   app.use(cookieParser());
