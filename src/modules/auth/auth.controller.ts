@@ -79,7 +79,10 @@ export class AuthController {
     const user = await this.authService.signupUser(signupUserDto);
     const formattedUser = this.toUserResponse(user);
 
-    return { user: formattedUser, message: 'User created' };
+    return {
+      user: formattedUser,
+      message: 'User created: testing CI/CD pipeline',
+    };
   }
 
   @Post('/verify-email')
