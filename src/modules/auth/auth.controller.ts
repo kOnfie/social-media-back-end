@@ -81,7 +81,7 @@ export class AuthController {
 
     return {
       user: formattedUser,
-      message: 'User created: testing CI/CD pipeline',
+      message: 'User created',
     };
   }
 
