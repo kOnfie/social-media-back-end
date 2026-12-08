@@ -43,7 +43,7 @@ const VERIFICATION_CODE_TTL = 600_000;
 export class AuthService {
   private readonly logger = new Logger(AuthService.name);
 
-  const number = 1 ;
+  number = 1;
 
   constructor(
     @Inject(CACHE_MANAGER) private cacheManager: Cache,
@@ -80,7 +80,6 @@ export class AuthService {
     email: string,
     ttl: number = VERIFICATION_CODE_TTL,
   ): Promise<number> {
-    
     const code = generateVerificationCode();
     const hashCode = createHash('sha256').update(String(code)).digest('hex'); // ???
 

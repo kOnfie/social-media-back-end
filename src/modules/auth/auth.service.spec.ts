@@ -512,7 +512,6 @@ describe('AuthService', () => {
       });
 
       expect(loggerError).toHaveBeenCalledWith(
-
         'AuthService [changePassword] cache error:',
         error,
       );
@@ -543,7 +542,6 @@ describe('AuthService', () => {
         RESET_CODE_KEY,
         sha256(String(CODE)),
         600_000,
-        
       );
       expect(mailProvider.send).toHaveBeenCalledWith(
         EMAIL,
