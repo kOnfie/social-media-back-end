@@ -7,7 +7,8 @@ export class AuthSessionCookies {
   constructor(public configService: ConfigService) {}
 
   setSessionCookie(res: Response, sessionToken: string) {
-    const PROD_ENV = this.configService.get<string>('NODE_ENV') === 'prod';
+    const PROD_ENV =
+      this.configService.get<string>('NODE_ENV') === 'production';
 
     res.cookie('sessionToken', sessionToken, {
       httpOnly: true,

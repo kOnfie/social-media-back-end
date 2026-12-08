@@ -193,7 +193,7 @@ export class AuthController {
     @Res({ passthrough: true }) res: Response,
     @Body() verifyResetCodeDto: VerifyResetCodeDto,
   ) {
-    const PROD_ENV = this.configService.get('NODE_ENV') === 'prod';
+    const PROD_ENV = this.configService.get('NODE_ENV') === 'production';
     const { resetToken } =
       await this.authService.verifyResetCode(verifyResetCodeDto);
 

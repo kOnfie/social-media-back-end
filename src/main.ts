@@ -31,7 +31,7 @@ async function bootstrap() {
   app.setGlobalPrefix('api/v1');
 
   const NODE_ENV = configService.get<string>('NODE_ENV');
-  if (NODE_ENV === 'dev') {
+  if (NODE_ENV === 'development') {
     const swaggerConfig = new DocumentBuilder()
       .setTitle('Social Media Backend')
       .setDescription('REST API for Social Media')
@@ -56,7 +56,7 @@ async function bootstrap() {
       =====================================
         
         Server are working on port ${PORT} | Environment: ${NODE_ENV}
-        ${NODE_ENV === 'dev' && `Swagger docs: http://localhost:${PORT}/api/docs`}
+        ${NODE_ENV === 'development' && `Swagger docs: http://localhost:${PORT}/api/docs`}
 
       =====================================
     `);
