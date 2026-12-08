@@ -1,0 +1,25 @@
+services:
+  social-media-backend:
+    image: denysmatvieiev/social-back-end:v4
+    env_file: .env.local-compose
+    ports:
+      - '3004:3004'
+    restart: unless-stopped
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  redis:
+    image: redis:7-alpine
+    command: redis-server --requirepass ${REDIS_PASSWORD} --appendonly yes
+    healthcheck:
+      test: ['CMD-SHELL', 'redis-cli -a ${REDIS_PASSWORD} ping']
+      interval: 15s
+      retries: 10
+      start_period: 10s
+    restart: unless-stopped
+    volumes: 
+      - redis_data:/data
+
+volumes: 
+  redis_data:
