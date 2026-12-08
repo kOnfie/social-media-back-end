@@ -189,8 +189,7 @@ describe('AuthService', () => {
 
       const result = await service.signupUser(dto);
 
-      // expect(userService.createUser).toHaveBeenCalledWith(EMAIL, PASSWORD);
-      expect(userService.createUser).toHaveBeenCalledWith(EMAIL);
+      expect(userService.createUser).toHaveBeenCalledWith(EMAIL, PASSWORD);
       expectVerificationCodeSent();
       expect(result).toBe(newUser);
     });
