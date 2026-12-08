@@ -1,0 +1,9 @@
+node_modules
+.env
+.env.*
+.claude
+.git
+*.md
+cookies.txt
+coverage
+dist

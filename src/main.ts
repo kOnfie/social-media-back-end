@@ -2,13 +2,17 @@ import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { ConfigService } from '@nestjs/config';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
-import { ValidationPipe } from '@nestjs/common';
+import { ConsoleLogger, ValidationPipe } from '@nestjs/common';
 
 import cookieParser from 'cookie-parser';
 import { InternalServerErrorResponseDto } from './modules/auth/dto/internal-server-error-response.dto';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  const isProd = process.env.NODE_ENV === 'production';
+  const app = await NestFactory.create(AppModule, {
+    logger: new ConsoleLogger({ json: isProd, colors: !isProd }),
+  });
+
   const configService = app.get(ConfigService);
 
   app.use(cookieParser());
@@ -27,7 +31,7 @@ async function bootstrap() {
   app.setGlobalPrefix('api/v1');
 
   const NODE_ENV = configService.get<string>('NODE_ENV');
-  if (NODE_ENV === 'dev') {
+  if (NODE_ENV === 'development') {
     const swaggerConfig = new DocumentBuilder()
       .setTitle('Social Media Backend')
       .setDescription('REST API for Social Media')
@@ -52,7 +56,7 @@ async function bootstrap() {
       =====================================
         
         Server are working on port ${PORT} | Environment: ${NODE_ENV}
-        ${NODE_ENV === 'dev' && `Swagger docs: http://localhost:${PORT}/api/docs`}
+        ${NODE_ENV === 'development' && `Swagger docs: http://localhost:${PORT}/api/docs`}
 
       =====================================
     `);
