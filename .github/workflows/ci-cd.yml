@@ -1,0 +1,52 @@
+name: CI/CD
+
+on: 
+  pull_request:
+    branches: [master]
+  push:
+    branches: [master]
+  # start by button in GitHub Actions
+  workflow_dispatch:
+
+jobs: 
+  check:
+    runs-on: ubuntu-latest
+    steps: 
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: 
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run lint:check
+      - run: npm run test
+
+  deploy: 
+    needs: check
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/login-action@v3
+        with: 
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: ${{ secrets.DOCKERHUB_USERNAME }}/social-back-end:latest
+
+      - uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          script: |
+                    cd ~/app
+                    docker compose pull
+                    docker compose up -d
+                    docker image prune -f
+
