@@ -43,10 +43,13 @@ const VERIFICATION_CODE_TTL = 600_000;
 export class AuthService {
   private readonly logger = new Logger(AuthService.name);
 
+  number = 1;
+
   constructor(
     @Inject(CACHE_MANAGER) private cacheManager: Cache,
     @Inject(MAIL_PROVIDER_KEY) private mailProvider: IMailProvider,
     private readonly userService: UserService,
+
     private readonly sessionService: SessionService,
     private readonly configService: ConfigService,
 
