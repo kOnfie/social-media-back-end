@@ -23,10 +23,14 @@ import { JwtModule } from '@nestjs/jwt';
       type: 'postgres',
       host: process.env.DB_HOST,
       port: Number(process.env.DB_PORT),
-      username: process.env.DB_USERNAME,
+      username: process.env.DB_USER,
       password: process.env.DB_PASSWORD,
       database: process.env.DB_NAME,
       autoLoadEntities: true,
+
+      synchronize: false,
+      migrationsRun: true,
+      migrations: [__dirname + '/migrations/*{.ts,.js}'],
 
       // every query in terminal
       // logging: true,
@@ -42,6 +46,13 @@ import { JwtModule } from '@nestjs/jwt';
         // if connection don't work 30s pool closed it
         idleTimeoutMillis: 30000,
       },
+
+      ssl:
+        process.env.DB_SSL === 'true'
+          ? {
+              rejectUnauthorized: false,
+            }
+          : false,
     }),
 
     CacheModule.registerAsync({
