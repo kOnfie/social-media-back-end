@@ -49,6 +49,7 @@ export class AuthService {
     private readonly userService: UserService,
     private readonly sessionService: SessionService,
     private readonly configService: ConfigService,
+
     private readonly dataSource: DataSource,
   ) {}
 
